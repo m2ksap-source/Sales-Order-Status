@@ -1,0 +1,103 @@
+<mvc:View controllerName="salesorder.controller.Resolution"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout">
+    
+    <Page id="resolutionPage" title="Issue Resolution Guide" showNavButton="true" navButtonPress=".onNavBack" class="pageBackground">
+        <content>
+            <layout:Grid defaultSpan="L6 M6 S12" vSpacing="1.5rem" hSpacing="1.5rem" class="sapUiMediumMargin">
+                
+                <!-- GTS Hold -->
+                <VBox class="guideCard guide-card-red">
+                    <HBox class="guideHeader" justifyContent="SpaceBetween">
+                        <Text text="GTS Hold" class="guideTitle" />
+                        <Text text="SAP: /SAPSLL/COCKPIT" class="guideTcode" />
+                    </HBox>
+                    <VBox class="guideBody">
+                        <Text text="1. Open GTS cockpit" class="guideStep" />
+                        <Text text="2. Identify embargo/license block" class="guideStep" />
+                        <Text text="3. Verify HS tariff codes" class="guideStep" />
+                        <Text text="4. Contact Trade Compliance" class="guideStep" />
+                        <Text text="5. Release after approval" class="guideStep" />
+                    </VBox>
+                </VBox>
+
+                <!-- Credit Hold -->
+                <VBox class="guideCard guide-card-red">
+                    <HBox class="guideHeader" justifyContent="SpaceBetween">
+                        <Text text="Credit Hold" class="guideTitle" />
+                        <Text text="SAP: FD32 / VKM3" class="guideTcode" />
+                    </HBox>
+                    <VBox class="guideBody">
+                        <Text text="1. Check credit limit in FD32" class="guideStep" />
+                        <Text text="2. Review outstanding balance" class="guideStep" />
+                        <Text text="3. Coordinate with Finance" class="guideStep" />
+                        <Text text="4. Request temporary limit increase" class="guideStep" />
+                        <Text text="5. Release via VKM3" class="guideStep" />
+                    </VBox>
+                </VBox>
+
+                <!-- Conf. Issues -->
+                <VBox class="guideCard guide-card-gold">
+                    <HBox class="guideHeader" justifyContent="SpaceBetween">
+                        <Text text="Conf. Issues" class="guideTitle" />
+                        <Text text="SAP: CO09 / VA02" class="guideTcode" />
+                    </HBox>
+                    <VBox class="guideBody">
+                        <Text text="1. Re-run ATP check in CO09" class="guideStep" />
+                        <Text text="2. Review schedule line dates" class="guideStep" />
+                        <Text text="3. Contact customer for confirmation" class="guideStep" />
+                        <Text text="4. Update schedule agreement" class="guideStep" />
+                        <Text text="5. Confirm delivery date" class="guideStep" />
+                    </VBox>
+                </VBox>
+
+                <!-- Sales Holds -->
+                <VBox class="guideCard guide-card-gold">
+                    <HBox class="guideHeader" justifyContent="SpaceBetween">
+                        <Text text="Sales Holds" class="guideTitle" />
+                        <Text text="SAP: VA02 > Extras" class="guideTcode" />
+                    </HBox>
+                    <VBox class="guideBody">
+                        <Text text="1. Open order in VA02" class="guideStep" />
+                        <Text text="2. Go to Extras > Order Holds" class="guideStep" />
+                        <Text text="3. Identify hold reason code" class="guideStep" />
+                        <Text text="4. Coordinate with Sales/Finance" class="guideStep" />
+                        <Text text="5. Release hold manually" class="guideStep" />
+                    </VBox>
+                </VBox>
+
+                <!-- Incomplete -->
+                <VBox class="guideCard guide-card-gold">
+                    <HBox class="guideHeader" justifyContent="SpaceBetween">
+                        <Text text="Incomplete" class="guideTitle" />
+                        <Text text="SAP: VA02 > Edit" class="guideTcode" />
+                    </HBox>
+                    <VBox class="guideBody">
+                        <Text text="1. Open VA02" class="guideStep" />
+                        <Text text="2. Edit > Incompletion Log" class="guideStep" />
+                        <Text text="3. Fill missing required fields" class="guideStep" />
+                        <Text text="4. Common fields: shipping point, route, delivery date" class="guideStep" />
+                        <Text text="5. Save to clear flag" class="guideStep" />
+                    </VBox>
+                </VBox>
+
+                <!-- Warehouse Issue -->
+                <VBox class="guideCard guide-card-green">
+                    <HBox class="guideHeader" justifyContent="SpaceBetween">
+                        <Text text="Warehouse Issue" class="guideTitle" />
+                        <Text text="SAP: LT0A / LT21" class="guideTcode" />
+                    </HBox>
+                    <VBox class="guideBody">
+                        <Text text="1. Check delivery transfer status" class="guideStep" />
+                        <Text text="2. Use LT0A to create transfer order" class="guideStep" />
+                        <Text text="3. Verify stock placement" class="guideStep" />
+                        <Text text="4. Confirm pick confirmation" class="guideStep" />
+                        <Text text="5. Post goods issue" class="guideStep" />
+                    </VBox>
+                </VBox>
+
+            </layout:Grid>
+        </content>
+    </Page>
+</mvc:View>

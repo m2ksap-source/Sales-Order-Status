@@ -1,0 +1,18 @@
+{
+  "totalActiveOrders": "4,533",
+  "shippableOrders": "2,189",
+  "needAttention": "2,334",
+  "otherIssues": "1,134",
+  "confirmationIssues": "1,200",
+  "shippableRate": {
+    "percentValue": 48.3,
+    "displayValue": "48.3% vs 51.7%"
+  },
+  "topIssues": [
+    { "title": "ATP Confirmed @TR", "value": 155, "displayValue": "155k", "color": "Critical" },
+    { "title": "SC PO/Vendor/Expedite", "value": 145, "displayValue": "145k", "color": "Error" },
+    { "title": "Order Holds", "value": 80, "displayValue": "80k", "color": "Neutral" },
+    { "title": "Gts staus issue", "value": 60, "displayValue": "60k", "color": "Good" },
+    { "title": "item missing char", "value": 50, "displayValue": "50k", "color": "Neutral" }
+  ]
+}

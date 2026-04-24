@@ -1,0 +1,110 @@
+<mvc:View controllerName="salesorder.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+    
+    <Page id="page" showHeader="false" class="pageBackground">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                
+                <!-- Custom KPI Cards Row -->
+                <HBox class="kpiContainer">
+                    <VBox class="kpiCard bg-dark-blue">
+                        <Text text="4,533" class="kpiNumber" />
+                        <Text text="My Orders" class="kpiTitle" />
+                        <Text text="Total active orders" class="kpiSubtitle" />
+                    </VBox>
+                    <VBox class="kpiCard bg-green">
+                        <Text text="2,189" class="kpiNumber" />
+                        <Text text="Shippable Orders" class="kpiTitle" />
+                        <Text text="Ready to ship today" class="kpiSubtitle" />
+                    </VBox>
+                    <VBox id="attentionCard" class="kpiCard bg-orange clickable">
+                        <Text text="2,334" class="kpiNumber" />
+                        <Text text="Need Attention" class="kpiTitle" />
+                        <Text text="Require action" class="kpiSubtitle" />
+                    </VBox>
+                    <VBox class="kpiCard bg-gold">
+                        <Text text="1,134" class="kpiNumber" />
+                        <Text text="Other Issues" class="kpiTitle" />
+                        <Text text="Non-critical flags" class="kpiSubtitle" />
+                    </VBox>
+                    <VBox class="kpiCard bg-red">
+                        <Text text="1,200" class="kpiNumber" />
+                        <Text text="Confirmation Issues" class="kpiTitle" />
+                        <Text text="Pending confirmations" class="kpiSubtitle" />
+                    </VBox>
+                </HBox>
+
+                <!-- Shippable Rate Custom Progress Bar -->
+                <VBox class="sapUiMediumMarginBottom">
+                    <Text text="SHIPPABLE RATE" class="sectionHeader" />
+                    <HBox class="rateBarContainer">
+                        <VBox class="rateBarGreen">
+                            <Text text="48.3% Shippable" />
+                        </VBox>
+                        <VBox class="rateBarGrey">
+                            <Text text="51.7% Need Attention" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Top Order Issues Custom Chart -->
+                <VBox>
+                    <Text text="TOP ORDER ISSUES BY VOLUME" class="sectionHeader" />
+                    
+                    <!-- Row 1 -->
+                    <HBox class="chartRow">
+                        <Text text="ATP Confirmed @TR" class="chartLabel" />
+                        <HBox class="chartTrack">
+                            <VBox class="chartFill bg-red" width="90%"></VBox>
+                        </HBox>
+                        <Text text="155K" class="chartValue" />
+                    </HBox>
+                    
+                    <!-- Row 2 -->
+                    <HBox class="chartRow">
+                        <Text text="SC PO/Vendor/Expedite" class="chartLabel" />
+                        <HBox class="chartTrack">
+                            <VBox class="chartFill bg-red" width="85%"></VBox>
+                        </HBox>
+                        <Text text="145K" class="chartValue" />
+                    </HBox>
+
+                    <!-- Row 3 -->
+                    <HBox class="chartRow">
+                        <Text text="Order Holds" class="chartLabel" />
+                        <HBox class="chartTrack">
+                            <VBox class="chartFill bg-orange" width="50%"></VBox>
+                        </HBox>
+                        <Text text="80K" class="chartValue" />
+                    </HBox>
+
+                    <!-- Row 4 -->
+                    <HBox class="chartRow">
+                        <Text text="GTS Status Issue" class="chartLabel" />
+                        <HBox class="chartTrack">
+                            <VBox class="chartFill bg-orange" width="38%"></VBox>
+                        </HBox>
+                        <Text text="60K" class="chartValue" />
+                    </HBox>
+
+                    <!-- Row 5 -->
+                    <HBox class="chartRow">
+                        <Text text="Item Missing Char." class="chartLabel" />
+                        <HBox class="chartTrack">
+                            <VBox class="chartFill bg-dark-blue" width="31%"></VBox>
+                        </HBox>
+                        <Text text="50K" class="chartValue" />
+                    </HBox>
+                </VBox>
+
+                <HBox class="aiInsightStrip">
+                    <FormattedText htmlText="&lt;strong&gt;AI Insight:&lt;/strong&gt; Resolving 1,200 Confirmation Issues could unlock ~26% more shippable orders. ATP failures are the #1 systemic blocker." />
+                </HBox>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

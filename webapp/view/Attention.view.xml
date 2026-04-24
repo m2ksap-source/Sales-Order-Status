@@ -1,0 +1,96 @@
+<mvc:View controllerName="salesorder.controller.Attention"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <Page id="attentionPage" showHeader="false" class="pageBackground">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Table id="attentionTable" items="{/Attention}" noDataText="No orders require attention" class="customTable">
+                    <columns>
+                        <Column hAlign="Center"><Text text="Sales Order" /></Column>
+                        <Column hAlign="Center"><Text text="Item" /></Column>
+                        <Column hAlign="Center"><Text text="Material" /></Column>
+                        <Column hAlign="Center"><Text text="S09" /></Column>
+                        <Column hAlign="Center"><Text text="Incomplete" /></Column>
+                        <Column hAlign="Center"><Text text="Credit Hold" /></Column>
+                        <Column hAlign="Center"><Text text="GTS Hold" /></Column>
+                        <Column hAlign="Center"><Text text="Sales Holds" /></Column>
+                        <Column hAlign="Center"><Text text="Conf. Issues" /></Column>
+                        <Column hAlign="Center"><Text text="Warehouse" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem
+                            class="customRow"
+                            highlight="{
+                                parts: [
+                                    {path: 'S09'},
+                                    {path: 'Incomplete'},
+                                    {path: 'Credit Hold'},
+                                    {path: 'GTS Hold'},
+                                    {path: 'Sales Hold'},
+                                    {path: 'Conf.Issues'},
+                                    {path: 'Warehouse'}
+                                ],
+                                formatter: '.rowHighlight'
+                            }">
+                            <cells>
+                                <Text text="{VBELN}" class="salesOrderText" />
+                                <Text text="{POSNR}" />
+                                <Text text="{Material}" />
+                                
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${S09} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${S09} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${Incomplete} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${Incomplete} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${Credit Hold} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${Credit Hold} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${GTS Hold} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${GTS Hold} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${Sales Hold} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${Sales Hold} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${Conf.Issues} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${Conf.Issues} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                                <HBox justifyContent="Center">
+                                    <Text text="OK" class="status-ok" visible="{= ${Warehouse} === 'OK'}" />
+                                    <Link text="ISSUE" class="status-issue" visible="{= ${Warehouse} === 'ISSUE'}" press=".onIssuePress" />
+                                </HBox>
+
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <!-- Legend -->
+                <HBox class="legendContainer">
+                    <HBox class="legendItem">
+                        <VBox class="legendBox legendBoxOk"></VBox>
+                        <Text text="OK — No issue" />
+                    </HBox>
+                    <HBox class="legendItem">
+                        <VBox class="legendBox legendBoxIssue"></VBox>
+                        <Text text="ISSUE — Action required" />
+                    </HBox>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
